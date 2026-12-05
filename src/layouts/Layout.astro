@@ -61,25 +61,38 @@ const imagenVistaPrevia = new URL("/og-image.jpg", Astro.site);
         width: 100%;
         min-height: 100vh;
         overflow-x: hidden;
-        /* Blanco declarado como imagen: el modo oscuro forzado no lo oscurece */
-        background-image: linear-gradient(#fff, #fff);
+        /* Fondo verde suave: solo se ve en los costados en pantallas grandes
+           (computadora, tablet). En celular lo tapa la franja del bosque. */
+        background-image: url("/imagenes/FondoPrincipal.webp");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
         color-scheme: only light;
         background-color: #ffffff;
       }
 
-      /* Fondo del bosque (el de la portada) detrás de toda la invitación.
-         Para que se note más o menos, cambiar solo "opacity". */
+      /* Franja del centro, del ancho de la invitación (480px): bosque de la
+         portada con un velo blanco encima. En celular ocupa toda la pantalla.
+         Para que el bosque se note más o menos, cambiar el 0.35 del velo
+         (más alto = más blanco). El blanco va como imagen para que el modo
+         oscuro forzado no lo oscurezca. */
       body::before {
         content: "";
         position: fixed;
-        inset: 0;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: min(100vw, 480px);
+        transform: translateX(-50%);
         z-index: -1;
         pointer-events: none;
-        background-image: url("/imagenes/Fondo.webp");
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+          url("/imagenes/Fondo.webp");
         background-size: cover;
         background-position: top center;
         background-repeat: no-repeat;
-        opacity: 0.65;
       }
 
       /* Resplandor blanco: un óvalo vertical difuminado sobre el bosque,
@@ -89,7 +102,11 @@ const imagenVistaPrevia = new URL("/og-image.jpg", Astro.site);
       body::after {
         content: "";
         position: fixed;
-        inset: 0;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: min(100vw, 480px);
+        transform: translateX(-50%);
         z-index: -1;
         pointer-events: none;
         background-image: radial-gradient(
@@ -99,7 +116,7 @@ const imagenVistaPrevia = new URL("/og-image.jpg", Astro.site);
           rgba(255, 255, 255, 0.5) 75%,
           rgba(255, 255, 255, 0) 100%
         );
-        background-size: min(100vw, 600px) 100%;
+        background-size: 100% 100%;
         background-position: center;
         background-repeat: no-repeat;
       }
