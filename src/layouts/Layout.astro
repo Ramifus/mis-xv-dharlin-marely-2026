@@ -98,7 +98,7 @@ const imagenVistaPrevia = new URL("/og-image.jpg", Astro.site);
       /* Resplandor blanco: un óvalo vertical difuminado sobre el bosque,
          fijo en el centro de la pantalla, para que se lean las letras.
          Más o menos blanco: cambiar los 0.95 / 0.85 / 0.5.
-         Óvalo más ancho o más alto: el "55% 120%" (ancho y alto; 120% hace que el blanco llegue hasta arriba y abajo). */
+         Óvalo más ancho o más alto: el "55% 300%" (ancho y alto; 300% deja el blanco parejo de arriba a abajo). */
       body::after {
         content: "";
         position: fixed;
@@ -110,7 +110,7 @@ const imagenVistaPrevia = new URL("/og-image.jpg", Astro.site);
         z-index: -1;
         pointer-events: none;
         background-image: radial-gradient(
-          ellipse 55% 120% at 50% 50%,
+          ellipse 55% 300% at 50% 50%,
           rgba(255, 255, 255, 0.95) 0%,
           rgba(255, 255, 255, 0.85) 45%,
           rgba(255, 255, 255, 0.5) 75%,
