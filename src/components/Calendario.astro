@@ -1,0 +1,473 @@
+<!-- ═══════════════════════════════════════════════════════════ --><!-- 📅 COMPONENTE CALENDARIO - FECHA DE LA BODA                 --><!-- ═══════════════════════════════════════════════════════════ -->
+<section class="py-2 px-6 sm:px-8 md:px-12 lg:px-16">
+  <div class="max-w-3xl mx-auto relative">
+    <!-- CONTENEDOR DEL CALENDARIO -->
+    <div class="max-w-sm sm:max-w-sm md:max-w-sm mx-auto px-4 relative">
+      <!-- HOJAS LATERALES IZQUIERDA -->
+      <div
+        class="absolute -left-8 md:-left-8 lg:-left-8 top-24 md:top-8 w-16 md:w-16 lg:w-16 pointer-events-none z-0"
+        id="hojas-cal-izq"
+      >
+        <img
+          src="/imagenes/FloresLaterales.webp"
+          alt="Hojas"
+          class="w-full h-auto object-contain"
+        />
+      </div>
+
+      <!-- HOJAS LATERALES DERECHA -->
+      <div
+        class="absolute -right-8 md:-right-8 lg:-right-8 top-24 md:top-8 w-16 md:w-16 lg:w-16 pointer-events-none z-1"
+        id="hojas-cal-der"
+      >
+        <img
+          src="/imagenes/FloresLaterales.webp"
+          alt="Hojas"
+          class="w-full h-auto object-contain transform -scale-x-100"
+        />
+      </div>
+
+      <div
+        class="bg-white rounded-3xl shadow-lg border-2 border-[#D4AF37] p-4 md:p-8 relative z-10"
+        id="calendario-card"
+      >
+        <!-- TÍTULO DEL MES CON DECORACIÓN -->
+        <div
+          class="flex items-center justify-center gap-4 md:gap-6 mb-6"
+          id="titulo-mes-container"
+        >
+          <!-- Línea decorativa izquierda -->
+          <div
+            class="w-12 h-px bg-gradient-to-r from-transparent to-[#D4AF37]"
+            id="linea-izq"
+          >
+          </div>
+
+          <!-- Título -->
+          <h3
+            class="font-great-vibes text-4xl md:text-4xl text-[#D4AF37] font-normal"
+          >
+            Diciembre
+          </h3>
+
+          <!-- Línea decorativa derecha -->
+          <div
+            class="w-12 h-px bg-gradient-to-l from-transparent to-[#D4AF37]"
+            id="linea-der"
+          >
+          </div>
+        </div>
+
+        <!-- DÍAS DE LA SEMANA -->
+        <div class="grid grid-cols-7 gap-1 md:gap-2 mb-3">
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            D
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            L
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            M
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            M
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            J
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            V
+          </div>
+          <div
+            class="text-center font-charm text-sm md:text-base text-[#6B8E6B] font-bold"
+          >
+            S
+          </div>
+        </div>
+
+        <!-- DÍAS DEL MES - DICIEMBRE 2026 (empieza en martes) -->
+        <div class="grid grid-cols-7 gap-1 md:gap-2" id="dias-container">
+          <!-- Espacios vacíos hasta el martes (día 1) -->
+          <div></div>
+          <div></div>
+
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">1</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">2</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">3</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">4</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">5</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">6</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">7</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">8</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">9</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">10</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">11</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">12</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">13</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">14</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">15</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">16</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">17</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">18</span
+            >
+          </div>
+          <!-- ⭐ SÁBADO 19 - DÍA ESPECIAL ⭐ -->
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg bg-gradient-to-br from-[#D4AF37] to-[#e8c878] shadow-xl dia-calendario"
+            id="dia-especial"
+          >
+            <span class="font-charm text-2xl md:text-3xl text-white font-bold"
+              >19</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">20</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">21</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">22</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">23</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">24</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">25</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">26</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">27</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">28</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">29</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">30</span
+            >
+          </div>
+          <div
+            class="aspect-square flex items-center justify-center rounded-lg hover:bg-[#D4AF37]/10 transition-all dia-calendario"
+          >
+            <span class="font-charm text-base md:text-lg text-[#6B8E6B]">31</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts con Configuración Centralizada -->
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  // ═══════════════════════════════════════════════════════════
+  // ⚙️ CONFIGURACIÓN DE FECHA - EDITA AQUÍ FÁCILMENTE
+  // ═══════════════════════════════════════════════════════════
+  const CONFIG_FECHA = {
+    mes: "Diciembre", // Nombre del mes
+    año: 2026, // Año
+    diaEspecial: 19, // Día de la boda (número)
+    primerDiaSemana: 2, // 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+    totalDias: 31, // Cantidad de días del mes
+  };
+
+  // GUÍA RÁPIDA PARA OTROS MESES:
+  // Enero: primerDiaSemana según el año
+  // Febrero: 28 o 29 días (29 en años bisiestos)
+  // Marzo: 31 días
+  // Abril: 30 días
+  // Mayo: 31 días
+  // Junio: 30 días
+  // Julio: 31 días
+  // Agosto: 31 días
+  // Septiembre: 30 días
+  // Octubre: 31 días
+  // Noviembre: 30 días
+  // Diciembre: 31 días
+  // ═══════════════════════════════════════════════════════════
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      console.log(
+        `📅 Calendario inicializado: ${CONFIG_FECHA.mes} ${CONFIG_FECHA.año}`,
+      );
+      console.log(`⭐ Día especial: ${CONFIG_FECHA.diaEspecial}`);
+
+      gsap.set("#hojas-cal-izq", { opacity: 0, x: 60 });
+      gsap.set("#hojas-cal-der", { opacity: 0, x: -60 });
+      gsap.set("#calendario-card", { opacity: 0, scale: 0.95 });
+      gsap.set("#linea-izq", { opacity: 0, scaleX: 0 });
+      gsap.set("#linea-der", { opacity: 0, scaleX: 0 });
+      gsap.set("#titulo-mes-container h3", { opacity: 0, scale: 0.9 });
+      gsap.set(".dia-calendario", { opacity: 0, scale: 0.8 });
+
+      ScrollTrigger.create({
+        trigger: "#calendario-card",
+        start: "top 85%",
+        end: "top 20%",
+        onEnter: () => animarCalendario(),
+        onLeaveBack: () => ocultarCalendario(),
+      });
+
+      function animarCalendario() {
+        const tl = gsap.timeline();
+
+        tl.to("#calendario-card", {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: "back.out(1.3)",
+        })
+          .to(
+            "#linea-izq, #linea-der",
+            {
+              opacity: 1,
+              scaleX: 1,
+              duration: 0.6,
+              ease: "power2.out",
+            },
+            "-=0.4",
+          )
+          .to(
+            "#titulo-mes-container h3",
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.6,
+              ease: "back.out(1.3)",
+            },
+            "-=0.4",
+          )
+          .to(
+            ".dia-calendario",
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.4,
+              stagger: 0.02,
+              ease: "back.out(1.2)",
+            },
+            "-=0.3",
+          )
+          .to(
+            "#hojas-cal-izq, #hojas-cal-der",
+            {
+              opacity: 0.6,
+              x: 0,
+              duration: 0.8,
+              ease: "power2.out",
+            },
+            "-=0.6",
+          );
+      }
+
+      function ocultarCalendario() {
+        gsap.set("#hojas-cal-izq", { opacity: 0, x: 60 });
+        gsap.set("#hojas-cal-der", { opacity: 0, x: -60 });
+        gsap.set("#calendario-card", { opacity: 0, scale: 0.95 });
+        gsap.set("#linea-izq", { opacity: 0, scaleX: 0 });
+        gsap.set("#linea-der", { opacity: 0, scaleX: 0 });
+        gsap.set("#titulo-mes-container h3", { opacity: 0, scale: 0.9 });
+        gsap.set(".dia-calendario", { opacity: 0, scale: 0.8 });
+      }
+
+      // Animaciones continuas de las hojas
+      gsap.to("#hojas-cal-izq", {
+        y: -8,
+        rotation: -3,
+        duration: 3,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 1,
+      });
+
+      gsap.to("#hojas-cal-der", {
+        y: -8,
+        rotation: 3,
+        duration: 3,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 1.2,
+      });
+
+      // Animación del día especial
+      gsap.to("#dia-especial", {
+        scale: 1.05,
+        duration: 2.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 1.5,
+      });
+
+      console.log("📅✨ ¡Calendario listo!");
+    });
+  }
+</script>
+
+<style>
+  #dia-especial {
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    position: relative;
+  }
+
+  #dia-especial::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 0.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+  }
+
+  .dia-calendario:hover {
+    transform: translateY(-2px);
+  }
+</style>
