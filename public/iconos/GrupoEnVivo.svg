@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="#000">
-  <!-- Micrófono -->
-  <rect x="44" y="14" width="30" height="50" rx="15"/>
-  <path d="M34 50a5 5 0 0 1 5 5 20 20 0 0 0 40 0 5 5 0 0 1 10 0 30 30 0 0 1-25 29.6V100h14a5 5 0 0 1 0 10H40a5 5 0 0 1 0-10h14V84.6A30 30 0 0 1 29 55a5 5 0 0 1 5-5z"/>
-  <!-- Nota musical derecha -->
-  <path d="M100 18v30.5a10 10 0 1 1-6-9.2V26l-10 3V20z"/>
-  <!-- Nota musical izquierda -->
-  <path d="M22 60V78.5a8 8 0 1 1-5-7.4V64l-8 2.4V59z"/>
-</svg>
