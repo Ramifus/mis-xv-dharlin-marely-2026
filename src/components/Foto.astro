@@ -1,0 +1,95 @@
+---
+// Foto.astro
+// Foto de la quinceañera (la imagen ya trae su marco ovalado de flores)
+---
+
+<section class="py-6 px-4 relative overflow-hidden" id="seccion-foto">
+  <div class="flex justify-center">
+    <div class="w-80 sm:w-80 md:w-96" id="foto-quince">
+      <img
+        src="/imagenes/quince.webp"
+        alt="Foto de la quinceañera"
+        width="720"
+        height="961"
+        decoding="async"
+        class="w-full h-auto object-contain foto-sombra"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Tiempos de la animación (en segundos): entrada lenta y elegante
+  const CONFIG_FOTO = {
+    entrada: 2.2, // lo que tarda en aparecer
+    salida: 0.6, // lo que tarda en ocultarse al volver a subir
+    flotar: 4, // cada subida/bajada del flotado
+  };
+
+  // Estado inicial: más abajo, un poco más chica y desenfocada
+  const OCULTA = { opacity: 0, y: 70, scale: 0.85, filter: "blur(8px)" };
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      let flotado: gsap.core.Tween | null = null;
+
+      gsap.set("#foto-quince", OCULTA);
+
+      const mostrar = () => {
+        gsap.killTweensOf("#foto-quince");
+        gsap.to("#foto-quince", {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: CONFIG_FOTO.entrada,
+          ease: "power3.out",
+          onComplete: () => {
+            // Flotado leve y continuo una vez que terminó de aparecer
+            flotado = gsap.to("#foto-quince", {
+              y: -6,
+              duration: CONFIG_FOTO.flotar,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+            });
+          },
+        });
+      };
+
+      const ocultar = () => {
+        flotado?.kill();
+        flotado = null;
+        gsap.killTweensOf("#foto-quince");
+        gsap.to("#foto-quince", {
+          ...OCULTA,
+          duration: CONFIG_FOTO.salida,
+          ease: "power2.in",
+        });
+      };
+
+      ScrollTrigger.create({
+        trigger: "#seccion-foto",
+        start: "top 80%",
+        onEnter: mostrar,
+        onLeaveBack: ocultar,
+      });
+    });
+
+    // Cuando terminan de cargar todas las imágenes, recalcular posiciones
+    // para que la animación arranque justo al llegar a la foto
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+</script>
+
+<style>
+  /* Sombra suave que sigue la forma del marco (no un rectángulo) */
+  .foto-sombra {
+    filter: drop-shadow(0 8px 18px rgba(74, 103, 65, 0.25));
+  }
+</style>
